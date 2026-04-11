@@ -3,18 +3,17 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.jasonlat.dot</groupId>
-  <artifactId>sdk-lite-</artifactId>
+  <artifactId>pay-sdk-java</artifactId>
   <version>1.0</version>
   <packaging>jar</packaging>
 
-  <name>pay-sdk-java</name>
-  <description>pay-sdk-java</description>
+  <name>${artifactId}</name>
+  <description>${artifactId}</description>
 
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <!--        <version>3.4.3</version>-->
-    <version>3.4.3</version> <!-- 3.4.3 -> 4.0.5  配合 SpringAi 2.0.0-M2使用 -->
+    <version>3.4.3</version>
   </parent>
 
   <properties>
@@ -157,9 +156,6 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-archetype-plugin</artifactId>
         <version>3.2.0</version>
-        <configuration>
-          <outputDirectory>.././sdk-lite-archetype</outputDirectory>
-        </configuration>
       </plugin>
 
       <!--   central发布插件    -->
