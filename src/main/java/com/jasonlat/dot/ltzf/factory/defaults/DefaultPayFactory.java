@@ -2,6 +2,8 @@ package com.jasonlat.dot.ltzf.factory.defaults;
 
 import com.jasonlat.dot.ltzf.factory.Configuration;
 import com.jasonlat.dot.ltzf.factory.PayFactory;
+import com.jasonlat.dot.ltzf.payments.app.AppPayService;
+import com.jasonlat.dot.ltzf.payments.app.IAppPayApi;
 import com.jasonlat.dot.ltzf.payments.h5.H5PayService;
 import com.jasonlat.dot.ltzf.payments.h5.IH5PayApi;
 import com.jasonlat.dot.ltzf.payments.nativepay.INativePayApi;
@@ -64,6 +66,20 @@ public class DefaultPayFactory implements PayFactory {
                 .create(IH5PayApi.class);
         // 创建支付服务
         return new H5PayService(configuration, h5PayApi);
+    }
+
+    @Override
+    public AppPayService appPayService() {
+        // 构建API
+        IAppPayApi appPayApi = new Retrofit.Builder()
+                .baseUrl(configuration.getApiHost())
+                .client(httpClient)
+                .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
+                .addConverterFactory(JacksonConverterFactory.create())
+                .build()
+                .create(IAppPayApi.class);
+        // 创建支付服务
+        return new AppPayService(configuration, appPayApi);
     }
 
 }
