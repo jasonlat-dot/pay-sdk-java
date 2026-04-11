@@ -125,11 +125,11 @@
     <!-- https://mvnrepository.com/artifact/com.github.wechatpay-apiv3/wechatpay-java
              SDK：https://github.com/wechatpay-apiv3/wechatpay-java
         -->
-    <dependency>
-      <groupId>com.github.wechatpay-apiv3</groupId>
-      <artifactId>wechatpay-java</artifactId>
-      <version>0.2.11</version>
-    </dependency>
+<!--    <dependency>-->
+<!--      <groupId>com.github.wechatpay-apiv3</groupId>-->
+<!--      <artifactId>wechatpay-java</artifactId>-->
+<!--      <version>0.2.11</version>-->
+<!--    </dependency>-->
 
   </dependencies>
 
