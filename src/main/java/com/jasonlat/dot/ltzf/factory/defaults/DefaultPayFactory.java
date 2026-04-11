@@ -6,6 +6,8 @@ import com.jasonlat.dot.ltzf.payments.app.AppPayService;
 import com.jasonlat.dot.ltzf.payments.app.IAppPayApi;
 import com.jasonlat.dot.ltzf.payments.h5.H5PayService;
 import com.jasonlat.dot.ltzf.payments.h5.IH5PayApi;
+import com.jasonlat.dot.ltzf.payments.jsapi.IJSPayApi;
+import com.jasonlat.dot.ltzf.payments.jsapi.JSPayService;
 import com.jasonlat.dot.ltzf.payments.nativepay.INativePayApi;
 import com.jasonlat.dot.ltzf.payments.nativepay.NativePayService;
 import okhttp3.OkHttpClient;
@@ -80,6 +82,19 @@ public class DefaultPayFactory implements PayFactory {
                 .create(IAppPayApi.class);
         // 创建支付服务
         return new AppPayService(configuration, appPayApi);
+    }
+    @Override
+    public JSPayService jsPayService() {
+        // 构建API
+        IJSPayApi jsPayApi = new Retrofit.Builder()
+                .baseUrl(configuration.getApiHost())
+                .client(httpClient)
+                .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
+                .addConverterFactory(JacksonConverterFactory.create())
+                .build()
+                .create(IJSPayApi.class);
+        // 创建支付服务
+        return new JSPayService(configuration, jsPayApi);
     }
 
 }
